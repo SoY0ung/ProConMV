@@ -14,6 +14,14 @@ Download the datasets from their official repositories:
 - [MFIDDR](https://github.com/mfiddr/MFIDDR): a four-view dataset.
 - [DRTiD](https://github.com/fdu-vts/drtid): a two-view dataset.
 
+#### Image Preprocessing
+
+We provide `preprocess_image.py` to preprocess raw fundus images. Apply it to the raw training and test images and save the outputs to your `TRAIN_PATH` and `TEST_PATH` directories.
+
+#### Lesion Masks
+
+The cleaned lesion mask files for MFIDDR are available in our [Releases](https://github.com/SoY0ung/ProConMV/releases/tag/masks).
+
 After downloading and preparing a dataset, update the dataset paths in the corresponding training and testing scripts. 
 
 | Variable | Meaning | Current value in `train.py` |
