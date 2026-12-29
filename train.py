@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 from dataset import Multiview_Concept_Mask_ImgDataset
 from models.FLoss import FocalLoss
-from models.model import MVCBM3
+from models.model import ProConMV
 
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -44,8 +44,8 @@ def count_parameters(model):
 def main(model_name, N_EPOCHS=100, LR=0.0001, depth=12, head=9, num_classes=5):
     # DEBUG ON
     print(f'[INFO] Instance name: {model_name} <LR,EPOCHS,DEPTH,HEAD>')
-    model = MVCBM3(in_chans=4, concept_classes=6, num_classes=5, last_channel=512,
-                    dim=128, device=device).to(device)
+    model = ProConMV(in_chans=4, concept_classes=6, num_classes=5, last_channel=512,
+                      dim=128, device=device).to(device)
 
     optimizer = optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=LR)
     scheduler = CosineAnnealingWarmRestarts(optimizer, T_0=4, T_mult=2)

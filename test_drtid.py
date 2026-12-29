@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 import time
 from dataset import Multiview_Concept_Mask_ImgDataset
-from models.model import MVCBM3
+from models.model import ProConMV
 
 
 def test_model2(netname, model, test_loader, dataset_size, criterion, device,compute_multi_label_metrics=True):
@@ -314,7 +314,7 @@ if __name__ == '__main__':
     NUM_VIEW = 2  # Reserved for drtid, no functional
     MODELPATH = "./weights/proconmv_drtid.pth"
     checkpoint = torch.load(MODELPATH, map_location=device)
-    model = MVCBM3(in_chans=4, concept_classes=6, num_classes=5, last_channel=512, dim=128, device=device).to(device)
+    model = ProConMV(in_chans=4, concept_classes=6, num_classes=5, last_channel=512, dim=128, device=device).to(device)
     model.load_state_dict(checkpoint)
     test_csv_path = 'test_drtid.csv'
     test_df = pd.read_csv(test_csv_path)

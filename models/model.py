@@ -7,7 +7,7 @@ from torchvision import models
 from models.rwkv import VRWKV_Block, CrossVRWKV_Mix
 
 
-class MVCBM3(nn.Module):
+class ProConMV(nn.Module):
     def __init__(self, in_chans=3, num_classes=1000, concept_classes=6, last_channel=512, dim=128, device='cuda:0'):
         super().__init__()
         self.classes = num_classes
